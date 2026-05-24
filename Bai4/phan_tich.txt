@@ -1,0 +1,16 @@
+Phân tích cấu hình Logback đa môi trường
+
+- Môi trường Dev dùng để lập trình và debug trên máy cá nhân.
+- Dev cần in log ra console để lập trình viên xem trực tiếp khi chạy ứng dụng.
+- Dev dùng mức DEBUG để hiển thị nhiều thông tin chi tiết, hỗ trợ tìm lỗi nhanh.
+- Dev không cần lưu log lâu dài ra file vì log chủ yếu phục vụ quá trình phát triển.
+
+- Môi trường Prod dùng khi ứng dụng chạy thật trên server.
+- Prod cần ghi log ra file app.log để có thể xem lại lịch sử hoạt động và lỗi.
+- Prod dùng mức INFO để chỉ ghi các thông tin cần thiết, tránh sinh quá nhiều log.
+- Prod không nên dùng DEBUG vì có thể làm file log quá lớn và ảnh hưởng hiệu năng.
+
+- RollingFileAppender giúp tự động cắt file log khi app.log vượt quá 10MB.
+- File log cũ được nén lại để tiết kiệm dung lượng lưu trữ.
+- Cấu hình giữ log tối đa 30 ngày giúp tránh làm đầy ổ cứng server.
+- Cách tách cấu hình theo profile giúp Dev dễ debug, còn Prod an toàn khi vận hành.
